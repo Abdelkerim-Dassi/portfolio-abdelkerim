@@ -84,7 +84,7 @@ Kubernetes, GitLab CI/CD. Languages: Python, Java (Spring Boot), TypeScript, Fas
 - /case-studies/arabic-rag: SheGrows, Arabic RAG for FAO Egypt (details above).
 
 # Personal projects (built alone)
-- Qirat, formerly called Signal Desk (live at signal-desk-psi.vercel.app): a rule engine scores 18 crypto coins and an
+- Qirat, formerly called Signal Desk (live at qirat.tn): a rule engine scores 18 crypto coins and an
   LLM writes the briefing and answers in a streaming chat. Backtested over 35K+ coin-days since
   2021. FastAPI, React, Redis, Vercel.
 - Also: Ahki (Tunisian Arabizi to Arabic, 0.75 token-F1 on held-out data), RAG and MCP with
