@@ -45,6 +45,17 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.abdelkerimdassi.com"
+        }
+      ],
+      "destination": "https://abdelkerimdassi.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
