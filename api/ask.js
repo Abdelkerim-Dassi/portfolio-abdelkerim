@@ -231,6 +231,7 @@ export default async function handler(req, res) {
         console.error('ask handler: OpenAI quota exhausted (check billing)', err?.message);
         return res.status(503).json({ error: "the assistant is resting right now. Email me instead, I reply within a day!" });
       }
+      console.error('ask handler: OpenAI rate limited', err?.code, err?.type, err?.message);
       return res.status(429).json({ error: 'the assistant is busy right now. Give it a minute and try again.' });
     }
     // overloaded models and other upstream errors come back as 5xx after retries are spent
