@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://abdelkerimdassi.com/case-studies/edge-cctv">
 <meta property="og:title" content="Case Study: Absar, Edge Vision in Riyadh">
 <meta property="og:description" content="11 on-device SOP checks on NVIDIA Jetson, live in a Riyadh coffee chain. No live video leaves the store.">
-<meta property="og:image" content="https://abdelkerimdassi.com/assets/og/og-default.png">
+<meta property="og:image" content="https://abdelkerimdassi.com/assets/og/og-absar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Abdelkerim Dassi">
@@ -23,49 +23,50 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Case Study: Absar, Edge Vision in Riyadh">
 <meta name="twitter:description" content="11 on-device SOP checks on NVIDIA Jetson, live in a Riyadh coffee chain. 17× faster inference.">
-<meta name="twitter:image" content="https://abdelkerimdassi.com/assets/og/og-default.png">
+<meta name="twitter:image" content="https://abdelkerimdassi.com/assets/og/og-absar.png">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Case Study: Absar, Edge Vision in Riyadh",
+  "description": "11 on-device SOP checks on NVIDIA Jetson, live in a Riyadh coffee chain: 17× faster inference, cup precision 0.875 → 0.992. How it was built and measured.",
+  "image": "https://abdelkerimdassi.com/assets/og/og-absar.png",
+  "datePublished": "2026-09-05",
+  "dateModified": "2026-11-29",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://abdelkerimdassi.com/case-studies/edge-cctv",
+  "author": {
+    "@type": "Person",
+    "@id": "https://abdelkerimdassi.com/#person",
+    "name": "Abdelkerim Dassi",
+    "url": "https://abdelkerimdassi.com/"
+  },
+  "publisher": {
+    "@id": "https://abdelkerimdassi.com/#person"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Edge AI"
+    },
+    {
+      "@type": "Thing",
+      "name": "Computer vision"
+    },
+    {
+      "@type": "Thing",
+      "name": "NVIDIA Jetson"
+    },
+    {
+      "@type": "Thing",
+      "name": "SOP compliance monitoring"
+    }
+  ],
+  "keywords": "edge AI, computer vision, NVIDIA Jetson, DeepStream, TensorRT, CCTV analytics, SOP compliance, Riyadh"
+}
+</script>
 <!--#include head-close-->
-<style>
-  .cs-wrap { max-width: 920px; margin: 0 auto; padding: 150px 24px 40px; }
-  .cs-eyebrow { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .cs-eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--accent); }
-  .cs-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 7.5vw, 92px); line-height: .95; }
-  .cs-title em { font-family: 'Libre Baskerville', serif; font-style: italic; font-size: .6em; color: var(--accent); }
-  .cs-lede { margin-top: 26px; font-size: 17px; line-height: 1.75; color: var(--t2); max-width: 62ch; }
-
-  .cs-facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 56px 0; }
-  .cs-fact { padding: 22px 18px 22px 0; }
-  .cs-fact + .cs-fact { border-left: 1px solid var(--line); padding-left: 22px; }
-  .cs-fact-k { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
-  .cs-fact-v { font-size: 14px; line-height: 1.5; color: var(--t1); }
-  @media (max-width: 720px) { .cs-facts { grid-template-columns: 1fr 1fr; } .cs-fact:nth-child(3) { border-left: none; padding-left: 0; } .cs-fact { border-top: 1px solid var(--line); } .cs-fact:nth-child(-n+2) { border-top: none; } }
-
-  .cs-sec { margin: 64px 0; }
-  .cs-h { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; margin-bottom: 22px; display: flex; align-items: baseline; gap: 18px; }
-  .cs-h .n { font-size: 15px; color: var(--accent); font-family: 'Archivo', sans-serif; letter-spacing: .15em; }
-  .cs-p { font-size: 15.5px; line-height: 1.85; color: var(--t2); max-width: 68ch; margin-bottom: 18px; }
-  .cs-p b { color: var(--paper); font-weight: 400; }
-  .cs-quote { font-family: 'Libre Baskerville', serif; font-style: italic; font-size: 19px; line-height: 1.7; color: var(--accent); border-left: 2px solid var(--accent); padding-left: 26px; margin: 34px 0; max-width: 56ch; }
-
-  /* pipeline diagram */
-  .cs-pipe { margin: 36px 0 8px; max-width: 620px; }
-  .cs-step { display: grid; grid-template-columns: 44px 1fr; gap: 0 20px; position: relative; padding-bottom: 30px; }
-  .cs-step::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 4px; width: 1px; background: var(--dim); }
-  .cs-step:last-child::before { display: none; }
-  .cs-step-n { width: 44px; height: 44px; border: 1px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--accent); background: var(--bg); }
-  .cs-step-t { font-size: 14.5px; padding-top: 3px; }
-  .cs-step-d { font-size: 13px; color: var(--t3); margin-top: 4px; line-height: 1.6; max-width: 52ch; }
-
-  .cs-outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 30px; }
-  .cs-out { background: var(--bg); padding: 26px; }
-  .cs-out-v { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--accent); line-height: 1; }
-  .cs-out-k { font-size: 12.5px; color: var(--t3); margin-top: 10px; line-height: 1.55; }
-  @media (max-width: 600px) { .cs-outcomes { grid-template-columns: 1fr; } }
-
-  .cs-cta { border-top: 1px solid var(--line); margin-top: 72px; padding-top: 44px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
-  .cs-cta-txt { font-family: 'Libre Baskerville', serif; font-style: italic; font-size: 19px; color: var(--t2); }
-</style>
 </head>
 <body>
 
@@ -143,15 +144,66 @@
       Deliberately light on architecture here. It is a live commercial product, so the design stays
       with the company.
     </p>
+    <figure class="chart">
+      <svg viewBox="0 0 640 118" role="img" aria-labelledby="fig2-t">
+      <title id="fig2-t">Inference time per frame on the Jetson: CPU against GPU (3,870 ms / 225 ms)</title>
+      <text class="ch-label" x="0" y="38">Jetson CPU</text>
+      <rect class="ch-bar" x="200" y="22" width="420.0" height="22" rx="3"/>
+      <text class="ch-val" x="612.0" y="37" text-anchor="end" style="fill:var(--text)">3,870 ms</text>
+      <text class="ch-label" x="0" y="90">Jetson GPU</text>
+      <rect class="ch-bar-hi" x="200" y="74" width="24.4" height="22" rx="3"/>
+      <text class="ch-val-hi" x="234.4" y="89">225 ms, 17× faster</text>
+      </svg>
+      <figcaption><b>Figure 2.</b> Inference time per frame for the check models on the same Jetson, averaged over 12 runs. This benchmark decided the box's architecture.</figcaption>
+    </figure>
   </section>
 
-  <section class="cs-sec r">
+  <section class="cs-sec r" id="results">
     <h2 class="cs-h"><span class="n">04</span>Results</h2>
     <p class="cs-p">
       Every number below comes from held-out store footage or a replay of real alerts, never from
       the training data. Live uptime and camera-to-phone latency are being instrumented now, so they
       are not here yet.
     </p>
+    <figure class="chart">
+      <svg viewBox="0 0 640 214" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Three Absar detectors before and after retraining</title>
+      <desc id="fig1-d">Cup precision: 0.875 → 0.992; Cup recall: 0.66 → 0.845; Milk precision: 12% → 83%</desc>
+      <line class="ch-grid" x1="200" y1="22" x2="200" y2="200"/>
+      <text class="ch-axis" x="200" y="14" text-anchor="middle">0</text>
+      <line class="ch-grid" x1="305.0" y1="22" x2="305.0" y2="200"/>
+      <text class="ch-axis" x="305.0" y="14" text-anchor="middle">0.25</text>
+      <line class="ch-grid" x1="410.0" y1="22" x2="410.0" y2="200"/>
+      <text class="ch-axis" x="410.0" y="14" text-anchor="middle">0.5</text>
+      <line class="ch-grid" x1="515.0" y1="22" x2="515.0" y2="200"/>
+      <text class="ch-axis" x="515.0" y="14" text-anchor="middle">0.75</text>
+      <line class="ch-grid" x1="620" y1="22" x2="620" y2="200"/>
+      <text class="ch-axis" x="620" y="14" text-anchor="middle">1</text>
+      <text class="ch-label" x="0" y="60">Cup precision</text>
+      <text class="ch-sub" x="0" y="77">544 frames, split by day</text>
+      <line class="ch-link" x1="567.5" y1="62" x2="616.6" y2="62"/>
+      <circle class="ch-before" cx="567.5" cy="62" r="6"/>
+      <circle class="ch-after" cx="616.6" cy="62" r="7"/>
+      <text class="ch-val" x="567.5" y="48" text-anchor="middle">0.875</text>
+      <text class="ch-val-hi" x="616.6" y="86" text-anchor="middle">0.992</text>
+      <text class="ch-label" x="0" y="118">Cup recall</text>
+      <text class="ch-sub" x="0" y="135">same frames</text>
+      <line class="ch-link" x1="477.2" y1="120" x2="554.9" y2="120"/>
+      <circle class="ch-before" cx="477.2" cy="120" r="6"/>
+      <circle class="ch-after" cx="554.9" cy="120" r="7"/>
+      <text class="ch-val" x="477.2" y="106" text-anchor="middle">0.66</text>
+      <text class="ch-val-hi" x="554.9" y="144" text-anchor="middle">0.845</text>
+      <text class="ch-label" x="0" y="176">Milk precision</text>
+      <text class="ch-sub" x="0" y="193">a held-out hour of footage</text>
+      <line class="ch-link" x1="250.4" y1="178" x2="548.6" y2="178"/>
+      <circle class="ch-before" cx="250.4" cy="178" r="6"/>
+      <circle class="ch-after" cx="548.6" cy="178" r="7"/>
+      <text class="ch-val" x="250.4" y="164" text-anchor="middle">12%</text>
+      <text class="ch-val-hi" x="548.6" y="202" text-anchor="middle">83%</text>
+      </svg>
+      <div class="ch-key" aria-hidden="true"><span><i class="k-before"></i>before</span><span><i class="k-after"></i>after my retraining</span></div>
+      <figcaption><b>Figure 1.</b> Three Absar detectors, before and after I retrained them. Cups: 544 frames from 140 store clips, split by day. Milk: a real hour of footage held out from training.</figcaption>
+    </figure>
     <div class="cs-outcomes">
       <div class="cs-out"><div class="cs-out-v">17×</div><div class="cs-out-k">Faster inference on the Jetson GPU than on its CPU: 3.9 s down to 225 ms per frame, averaged over 12 runs</div></div>
       <div class="cs-out"><div class="cs-out-v">0.875 → 0.992</div><div class="cs-out-k">Cup-detector precision after I rebuilt its dataset from 140 store clips, split by day. Recall went from 0.66 to 0.845</div></div>
@@ -165,7 +217,7 @@
   <section class="cs-sec r">
     <p class="cs-p">
       On what a Jetson can and cannot actually do once DeepStream and TensorRT are involved:
-      <a href="/blog/jetson-orin-nano" style="color:var(--accent)">What a $250 Box Can Actually Do</a>.
+      <a href="/blog/jetson-orin-nano">What a $250 Box Can Actually Do</a>.
     </p>
   </section>
 

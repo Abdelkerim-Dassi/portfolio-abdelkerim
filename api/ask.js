@@ -69,6 +69,9 @@ Arabia, Qatar), France and the EU, the UK, or the US. Needs an employer-sponsore
 - 4 NVIDIA DLI certifications: Fundamentals of Deep Learning, Building Transformer-Based NLP,
   AI for Anomaly Detection, Computer Vision for Industrial Inspection.
 
+# Talks
+- Speaker at the Tunisia Global Forum, Tunis, July 2026. (No talk title is published; do not invent one.)
+
 # Stack
 LLM systems: RAG (hybrid search, pgvector, re-ranking), LLM agents, agent evaluation, Spring AI,
 MCP, A2A, LangChain, LlamaIndex, CrewAI, OpenAI / Azure OpenAI, Groq, Claude. Computer vision:

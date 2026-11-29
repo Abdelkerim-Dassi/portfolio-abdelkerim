@@ -39,20 +39,15 @@ for (const path of PAGES) {
                 : pass(`${path} no JS errors${apiSkipped.length ? ` (${apiSkipped.length} /api call skipped locally)` : ''}`);
   failedReqs.length ? fail(`${path} failed requests`, failedReqs.slice(0, 3).join(' | ')) : pass(`${path} all requests ok`);
 
-  // reveal: scroll through page, .r elements should get .on
-  // ('instant' — the site sets scroll-behavior:smooth, which lags plain scrollTo)
-  await page.evaluate(async () => {
-    for (let y = 0; y <= document.body.scrollHeight; y += 500) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 60)); }
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
-  });
-  await page.waitForTimeout(400);
-  const reveal = await page.evaluate(() => {
-    const r = [...document.querySelectorAll('.r, .st')];
-    return { total: r.length, on: r.filter(el => el.classList.contains('on')).length };
-  });
-  (reveal.total === 0 || reveal.on === reveal.total)
-    ? pass(`${path} reveal animations (${reveal.on}/${reveal.total})`)
-    : fail(`${path} reveal animations`, `${reveal.on}/${reveal.total} revealed`);
+  // nothing on the page may start hidden: the redesign dropped scroll-in reveals
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('main *')]
+    .filter(el => el.getBoundingClientRect().height > 0 && getComputedStyle(el).opacity === '0' && !el.closest('.det, .comments-honeypot, .code-copy'))
+    .map(el => el.className || el.tagName).slice(0, 3));
+  hidden.length ? fail(`${path} content hidden on load`, hidden.join(', ')) : pass(`${path} all content visible on load`);
+
+  // scroll to the bottom so back-to-top can appear
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await page.waitForTimeout(300);
 
   // back-to-top (only appears past scrollY 600 — short pages can't reach it)
   const btt = await page.evaluate(() => {
@@ -98,7 +93,8 @@ for (const path of PAGES) {
   t2 === t0 || (t0 === null && t2 === 'dark') ? pass('theme toggle switches back') : fail('theme toggle back', `now ${t2}`);
 
   // nav links hrefs
-  for (const [text, href] of [['Home', '/'], ['Work', '/work'], ['Stack', '/stack'], ['Writing', '/writing'], ['Contact', '/contact'], ['FR', '/fr']]) {
+  (await page.getAttribute('nav .n-brand', 'href')) === '/' ? pass('nav brand → /') : fail('nav brand href');
+  for (const [text, href] of [['Work', '/work'], ['About', '/about'], ['Stack', '/stack'], ['Writing', '/writing'], ['Contact', '/contact'], ['FR', '/fr']]) {
     const h = await page.getAttribute(`nav .n-links a:text-is("${text}")`, 'href');
     h === href ? pass(`nav link ${text} → ${href}`) : fail(`nav link ${text}`, `href=${h}`);
   }
@@ -134,6 +130,41 @@ for (const path of PAGES) {
   await page.keyboard.press('Escape');
   const hidden = await page.evaluate(() => document.getElementById('ask-panel').hidden);
   hidden ? pass('ask panel closes on Escape') : fail('ask panel Escape close');
+  await page.close();
+}
+
+// ── home: hero detection, live readout, command palette ──
+{
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  const hero = await page.evaluate(() => ({
+    dets: document.querySelectorAll('.hero-frame .det').length,
+    img: document.querySelector('.hero-frame img')?.complete,
+    lazy: document.querySelector('.hero-frame img')?.loading,
+    clock: document.querySelector('.readout [data-clock]')?.textContent,
+    h1: document.querySelector('h1')?.textContent,
+  }));
+  hero.dets === 3 ? pass('home: 3 detection boxes on the portrait') : fail('home: detection boxes', `${hero.dets}`);
+  hero.img && hero.lazy !== 'lazy' ? pass('home: portrait loads eagerly') : fail('home: portrait', JSON.stringify(hero));
+  /^\d{2}:\d{2}$/.test(hero.clock || '') ? pass(`home: Tunis clock live (${hero.clock})`) : fail('home: Tunis clock', hero.clock);
+  /Abdelkerim Dassi/.test(hero.h1) ? pass('home: name is in the h1') : fail('home: h1 lacks the name', hero.h1);
+
+  await page.keyboard.press('Control+k');
+  const open = await page.locator('.pal:not([hidden])').count();
+  open ? pass('palette: Ctrl+K opens') : fail('palette: Ctrl+K opens');
+  const focused = await page.evaluate(() => document.activeElement?.classList.contains('pal-input'));
+  focused ? pass('palette: input focused') : fail('palette: input focused');
+  await page.keyboard.type('shegrows');
+  const first = await page.locator('.pal-item[aria-selected="true"] .pi-t').textContent();
+  /SheGrows/.test(first) ? pass(`palette: filters ("${first}")`) : fail('palette: filter', first);
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/case-studies/arabic-rag', { timeout: 10000 })
+    .then(() => pass('palette: Enter navigates')).catch(() => fail('palette: Enter navigates', page.url()));
+  await page.keyboard.press('/');
+  const slash = await page.locator('.pal:not([hidden])').count();
+  slash ? pass('palette: "/" opens') : fail('palette: "/" opens');
+  await page.keyboard.press('Escape');
+  (await page.locator('.pal[hidden]').count()) ? pass('palette: Escape closes') : fail('palette: Escape closes');
   await page.close();
 }
 
@@ -181,7 +212,7 @@ for (const path of PAGES) {
     await page.locator('.code-copy').first().click();
     await page.waitForTimeout(300);
     const label = await page.locator('.code-copy').first().textContent();
-    label === 'Copied!' ? pass('blog: copy button copies') : fail('blog: copy button copies', `label="${label}"`);
+    label === 'Copied' ? pass('blog: copy button copies') : fail('blog: copy button copies', `label="${label}"`);
   }
   await page.close();
 }
@@ -223,6 +254,12 @@ for (const path of PAGES) {
       closed ? pass('mobile: nav closes on outside tap') : fail('mobile: nav closes on outside tap');
     }
   }
+  const search = await page.evaluate(() => {
+    const b = document.querySelector('.n-search');
+    const r = b?.getBoundingClientRect();
+    return b && r.width > 20 && b.getAttribute('aria-label') && b.querySelector('svg') ? true : false;
+  });
+  search ? pass('mobile: search button visible with icon + name') : fail('mobile: search button');
   const fabBox = await page.locator('#ask-fab').boundingBox();
   (fabBox && fabBox.x > 195) ? pass('mobile: ask fab bottom-right compact') : fail('mobile: ask fab position', JSON.stringify(fabBox));
   const labelHidden = await page.evaluate(() => getComputedStyle(document.querySelector('.ask-fab-label')).display === 'none');
@@ -336,6 +373,19 @@ for (const path of PAGES.filter(p => /^\/(?:fr\/)?blog\//.test(p))) {
   await page.close();
 }
 
+// ── breadcrumbs + case-study Article schema ──
+for (const path of PAGES) {
+  const page = await ctx.newPage();
+  await page.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  const types = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')]
+    .map(n => { try { return JSON.parse(n.textContent)['@type']; } catch { return 'INVALID'; } }));
+  if (types.includes('INVALID')) fail(`${path} JSON-LD parses`); else pass(`${path} JSON-LD parses (${types.join(', ')})`);
+  const home = path === '/' || path === '/fr';
+  (home || types.includes('BreadcrumbList')) ? pass(`${path} breadcrumbs`) : fail(`${path} BreadcrumbList missing`);
+  if (/case-studies|etudes-de-cas/.test(path)) types.includes('Article') ? pass(`${path} Article schema`) : fail(`${path} Article schema missing`);
+  await page.close();
+}
+
 // ── asset weight budget ──
 {
   const page = await ctx.newPage();
@@ -372,7 +422,9 @@ for (const path of PAGES.filter(p => /^\/(?:fr\/)?blog\//.test(p))) {
       const el = document.activeElement;
       if (!el || el === document.body) return null;
       const cs = getComputedStyle(el);
-      const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none';
+      // project rows use the amber detection box (::before) as their focus ring
+      const box = el.matches('a.proj-row:focus-visible') && getComputedStyle(el, '::before').borderTopStyle === 'solid';
+      const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' || box;
       return { ring, id: el.className || el.tagName };
     });
     if (r && !r.ring) noRing.push(r.id);

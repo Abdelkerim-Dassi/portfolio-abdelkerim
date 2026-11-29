@@ -139,6 +139,46 @@ const stampAssets = html =>
     return h ? `${q}${p}?v=${h}${q}` : m;
   });
 
+/* ── 3b. breadcrumbs ─────────────────────────────────────── */
+
+/**
+ * Every page except the two homes gets a BreadcrumbList, so search results show
+ * "abdelkerimdassi.com › Work › Absar" instead of a bare URL. Case studies hang
+ * under Work and posts under Writing, mirroring the nav. Leaf names come from
+ * og:title with the "Case Study:" prefix dropped.
+ */
+const CRUMBS = {
+  en: {
+    home: ['/', 'Home'],
+    sections: { '/work': 'Work', '/about': 'About', '/stack': 'Stack', '/writing': 'Writing', '/contact': 'Contact', '/resume': 'Resume' },
+    parents: [[/^\/case-studies\//, '/work'], [/^\/blog\//, '/writing']],
+  },
+  fr: {
+    home: ['/fr', 'Accueil'],
+    sections: { '/fr/projets': 'Projets', '/fr/a-propos': 'À propos', '/fr/stack': 'Stack', '/fr/articles': 'Articles', '/fr/contact': 'Contact', '/fr/cv': 'CV' },
+    parents: [[/^\/fr\/etudes-de-cas\//, '/fr/projets'], [/^\/fr\/blog\//, '/fr/articles']],
+  },
+};
+const decode = s => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+function breadcrumbs(route, html) {
+  const cfg = CRUMBS[localeOf(route)];
+  if (route === cfg.home[0] || /<meta name="robots" content="[^"]*noindex/.test(html)) return html;
+  const trail = [cfg.home];
+  const parent = cfg.parents.find(([re]) => re.test(route));
+  if (parent) trail.push([parent[1], cfg.sections[parent[1]]]);
+  const leaf = cfg.sections[route] ||
+    decode(pick(html, /<meta property="og:title" content="([^"]*)"/) || pick(html, /<title>([^<]*)<\/title>/))
+      .replace(/^(Case Study|Étude de cas)\s*:\s*/i, '').replace(/\s*·\s*Abdelkerim Dassi$/, '').trim();
+  trail.push([route, leaf]);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([r, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + r })),
+  };
+  return html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n</head>`);
+}
+
 /* ── 4. page metadata (drives sitemap + feed) ────────────── */
 
 function metaOf(file, html) {
@@ -253,9 +293,9 @@ for (const file of walk(SRC, '.html')) {
   const route = routeOf(file);
   const raw = readFileSync(file, 'utf8');
   const expanded = expandIncludes(raw, file, route);
-  const html = stampAssets(localeOf(route) === 'fr' ? frenchTypography(expanded) : expanded)
+  const html = breadcrumbs(route, stampAssets(localeOf(route) === 'fr' ? frenchTypography(expanded) : expanded)
     // The nav language switch: to the twin when there is one, else to the other home.
-    .replace(/\{\{ALT_HREF\}\}/g, twinOf.get(route) || (localeOf(route) === 'en' ? '/fr' : '/'));
+    .replace(/\{\{ALT_HREF\}\}/g, twinOf.get(route) || (localeOf(route) === 'en' ? '/fr' : '/')));
 
   if (html.includes('{{')) console.warn(`  ! unreplaced token in ${relative(ROOT, file)}`);
   pages.push(metaOf(file, html));
@@ -272,7 +312,7 @@ for (const [en, fr] of LOCALE_PAIRS) {
   }
 }
 
-// assets/og/template.html is the internal OG-card generator — never ship it
+// (older builds kept an OG-card template in assets/og; og.mjs at the root replaced it)
 cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), {
   recursive: true,
   filter: src => !src.split(/[\\/]/).slice(-3).join('/').endsWith('assets/og/template.html'),

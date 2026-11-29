@@ -53,8 +53,31 @@ in its `.blog-meta` line for the feed to include it.
 See `.env.example`. `OPENAI_API_KEY` and a linked Vercel KV store are what the
 two API routes need; everything else has a default.
 
+## Design system
+
+"Detection" (Nov 2026): dark navy, bone text, amber detection boxes. The home
+portrait gets three boxes that lock on at load, and project rows get the same
+box on hover/focus. Tokens are at the top of `assets/styles.css` (dark and light
+themes); there are no scroll-in reveal animations, on purpose.
+
+- `Ctrl/⌘ K` (or `/`) opens a command palette built in `assets/main.js`. Add a
+  page there when you add one to the site.
+- Page changes use cross-document View Transitions (CSS only, no JS).
+- Case-study charts are inline SVG themed by the `.chart` / `.ch-*` classes.
+
 ## Fonts
 
-Self-hosted in `assets/fonts/` (latin + latin-ext only) so first paint never
-waits on `fonts.googleapis.com`. To refresh them, re-fetch the `css2` URL noted
-at the top of `assets/fonts/fonts.css` and re-run the download.
+Self-hosted variable fonts in `assets/fonts/` (latin + latin-ext only):
+Bricolage Grotesque for everything, JetBrains Mono for model-output labels and
+code. The source `css2` URL is noted at the top of `assets/fonts/fonts.css`.
+
+## Social cards
+
+`node og.mjs` renders the 1200×630 Open Graph cards in `assets/og/` with
+Playwright (fonts and portrait are inlined, no network needed). Edit the card
+list in `og.mjs`; keep numbers identical to the pages.
+
+## Structured data
+
+Pages carry Person / ProfilePage / BlogPosting / Article / FAQPage JSON-LD by
+hand. `build.mjs` adds a BreadcrumbList to every page except the two homes.
