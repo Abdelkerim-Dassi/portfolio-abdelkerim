@@ -1,8 +1,14 @@
 import { kv } from '@vercel/kv';
 import OpenAI from 'openai';
 
-const MODEL = process.env.ASK_MODEL || 'gpt-4o-mini';
-// spend guards: worst case ~$0.0005/question, so 1800/month stays under $1/month
+// Provider: Groq (free tier, OpenAI-compatible) when GROQ_API_KEY is set, else OpenAI.
+// Groq retired llama-3.3-70b in Aug 2026; gpt-oss-120b is its recommended replacement.
+const USE_GROQ = Boolean(process.env.GROQ_API_KEY);
+const PROVIDER = USE_GROQ ? 'Groq' : 'OpenAI';
+const MODEL = process.env.ASK_MODEL || (USE_GROQ ? 'openai/gpt-oss-120b' : 'gpt-4o-mini');
+// gpt-oss reasons before it answers, and those tokens count toward the completion budget
+const REASONING = /gpt-oss/.test(MODEL);
+// spend guards: they also keep the Groq free tier well inside its rate limits
 const VISITOR_DAILY_CAP = Number(process.env.ASK_VISITOR_DAILY_CAP || 10); // per IP / day
 const DAILY_CAP = Number(process.env.ASK_DAILY_CAP || 60);      // global / day
 const MONTHLY_CAP = Number(process.env.ASK_MONTHLY_CAP || 1800); // global / calendar month
@@ -140,7 +146,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'method not allowed' });
   }
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.GROQ_API_KEY && !process.env.OPENAI_API_KEY) {
     return res.status(503).json({ error: 'assistant is offline right now. Email me instead.' });
   }
 
@@ -197,10 +203,13 @@ export default async function handler(req, res) {
     }
 
     // retry transient upstream hiccups (overloaded / 5xx) a few times before giving up
-    const client = new OpenAI({ maxRetries: 4, timeout: 30000 });
+    const client = USE_GROQ
+      ? new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1', maxRetries: 4, timeout: 30000 })
+      : new OpenAI({ maxRetries: 4, timeout: 30000 });
     const response = await client.chat.completions.create({
       model: MODEL,
-      max_completion_tokens: 400,
+      max_completion_tokens: REASONING ? 1200 : 400,
+      ...(REASONING ? { reasoning_effort: 'low' } : {}),
       messages: [
         { role: 'system', content: SITE_KNOWLEDGE },
         ...history,
@@ -229,16 +238,21 @@ export default async function handler(req, res) {
     if (err instanceof OpenAI.RateLimitError) {
       // OpenAI now reports an empty prepaid balance as code credit_balance_exhausted, type insufficient_quota
       if (err.code === 'insufficient_quota' || err.type === 'insufficient_quota' || err.code === 'credit_balance_exhausted') {
-        console.error('ask handler: OpenAI quota exhausted (check billing)', err?.message);
+        console.error(`ask handler: ${PROVIDER} quota exhausted (check billing)`, err?.message);
         return res.status(503).json({ error: "the assistant is resting right now. Email me instead, I reply within a day!" });
       }
-      console.error('ask handler: OpenAI rate limited', err?.code, err?.type, err?.message);
+      console.error(`ask handler: ${PROVIDER} rate limited`, err?.code, err?.type, err?.message);
       return res.status(429).json({ error: 'the assistant is busy right now. Give it a minute and try again.' });
     }
     // overloaded models and other upstream errors come back as 5xx after retries are spent
     if (err instanceof OpenAI.APIError && err.status >= 500) {
-      console.error('ask handler: OpenAI upstream error', err?.status, err?.message);
+      console.error(`ask handler: ${PROVIDER} upstream error`, err?.status, err?.message);
       return res.status(503).json({ error: 'the assistant is busy right now. Give it a minute and try again.' });
+    }
+    // a retired model or a bad key: say so in the logs, plainly
+    if (err instanceof OpenAI.APIError) {
+      console.error(`ask handler: ${PROVIDER} ${err.status} for model ${MODEL}`, err?.code, err?.message);
+      return res.status(503).json({ error: "the assistant is resting right now. Email me instead, I reply within a day!" });
     }
     console.error('ask handler error', err);
     return res.status(500).json({ error: 'something broke on my side. Email me instead.' });
