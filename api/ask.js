@@ -227,7 +227,8 @@ export default async function handler(req, res) {
     // OpenAI returns 429 for BOTH a real rate-limit spike AND an out-of-credit account.
     // They need different messages: one clears on its own, the other never does.
     if (err instanceof OpenAI.RateLimitError) {
-      if (err.code === 'insufficient_quota') {
+      // OpenAI now reports an empty prepaid balance as code credit_balance_exhausted, type insufficient_quota
+      if (err.code === 'insufficient_quota' || err.type === 'insufficient_quota' || err.code === 'credit_balance_exhausted') {
         console.error('ask handler: OpenAI quota exhausted (check billing)', err?.message);
         return res.status(503).json({ error: "the assistant is resting right now. Email me instead, I reply within a day!" });
       }
