@@ -394,6 +394,12 @@ a.skill-row:hover .skill-arr { color: var(--link); transform: translateX(3px); }
 .cert-name { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .cert-iss { font-size: 14.5px; color: var(--muted); margin-top: 2px; }
 .cert-badge { font: 500 12px/1 var(--mono); color: var(--live); border: 1px solid color-mix(in srgb, var(--live) 45%, transparent); border-radius: 5px; padding: 6px 8px; white-space: nowrap; }
+a.cert { transition: background .2s; }
+a.cert .cert-name, a.cert .cert-badge { transition: color .2s, border-color .2s; }
+a.cert:hover { background: var(--surface); }
+a.cert:hover .cert-name { color: var(--link); }
+a.cert:hover .cert-badge { color: var(--link); border-color: color-mix(in srgb, var(--link) 45%, transparent); }
+a.cert:focus-visible { outline-offset: -3px; }
 
 /* ─── CONTACT ────────────────────────────────────────────────── */
 .contact-top { padding-top: clamp(48px, 9vh, 96px); }
