@@ -9,6 +9,39 @@ function toast(msg) {
   setTimeout(() => t.remove(), 1800);
 }
 
+/* · ACTION COUNTS · anonymous daily tallies in /api/track, no cookies.
+   Production only; /stats can opt a browser out (localStorage "no-track"). */
+const NO_TRACK = (() => {
+  if (location.hostname !== 'abdelkerimdassi.com' || document.documentElement.hasAttribute('data-no-track')) return true;
+  try { return localStorage.getItem('no-track') === '1'; } catch (e) { return false; }
+})();
+function track(event) {
+  if (NO_TRACK) return;
+  const body = JSON.stringify({ e: event, p: location.pathname });
+  // sendBeacon survives the page unloading, which is exactly when outbound clicks fire
+  try { if (navigator.sendBeacon && navigator.sendBeacon('/api/track', body)) return; } catch (e) {}
+  fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {});
+}
+(function () {
+  const HOSTS = {
+    'linkedin.com': 'linkedin_click', 'github.com': 'github_click', 'calendly.com': 'call_book',
+    'qirat.tn': 'qirat_click', 'twitter.com': 'x_click', 'x.com': 'x_click',
+  };
+  const BY_SELECTOR = [['#print-cv', 'cv_print'], ['.share-copy', 'share_copy'], ['.n-lang', 'lang_switch']];
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('a[href], button');
+    if (!el) return;
+    const hit = BY_SELECTOR.find(([sel]) => el.matches(sel));
+    if (hit) return track(hit[1]);
+    const href = el.getAttribute('href');
+    if (!href) return;
+    if (href.startsWith('mailto:')) return track('email_click');
+    let host = '';
+    try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { return; }
+    if (HOSTS[host]) track(HOSTS[host]);
+  }, true);
+})();
+
 /* · THEME TOGGLE · initial theme is set pre-paint by the inline head script */
 function setTheme(next) {
   document.documentElement.setAttribute('data-theme', next);
@@ -168,6 +201,7 @@ document.querySelectorAll('.ft-l').forEach(el => {
     u.onend = u.onerror = () => setState('idle');
     synth.speak(u);
     setState('playing');
+    track('article_listen');
   }
   btn.addEventListener('click', () => {
     if (state === 'idle') start();
@@ -357,6 +391,7 @@ const askWidget = (function () {
   function open(prefill) {
     lastFocus = document.activeElement;
     panel.hidden = false; fab.setAttribute('aria-expanded', 'true');
+    track('ask_open');
     if (!msgs.children.length) {
       if (history.length) history.forEach(m => addMsg(m.role, m.content));
       else addMsg('assistant', T.hello);
@@ -450,14 +485,15 @@ const askWidget = (function () {
   const entries = items.map(([group, label, href, kw]) => ({ group, label, kw, run: () => { location.href = href; }, icon: group === G.writing ? '¶' : group === G.work ? '▢' : '→' }));
   const A = (label, kw, icon, run, hint) => entries.push({ group: G.actions, label, kw, icon, run, hint });
   A(FR ? "Copier l'adresse e-mail" : 'Copy email address', 'mail contact', '@', () => {
+    track('email_copy');
     (navigator.clipboard ? navigator.clipboard.writeText(EMAIL) : Promise.reject()).then(
       () => toast(FR ? 'Adresse copiée' : 'Email copied'), () => { location.href = 'mailto:' + EMAIL; });
   }, EMAIL);
-  A(FR ? 'Réserver un appel de 20 minutes' : 'Book a 20-minute call', 'calendly meeting', '◷', () => window.open('https://calendly.com/abdelkerimdassi/30min', '_blank', 'noopener'));
+  A(FR ? 'Réserver un appel de 20 minutes' : 'Book a 20-minute call', 'calendly meeting', '◷', () => { track('call_book'); window.open('https://calendly.com/abdelkerimdassi/30min', '_blank', 'noopener'); });
   if (askWidget) A(FR ? 'Demander à mon IA' : 'Ask my AI', 'chat question assistant', '✦', () => askWidget.open());
-  if (alt) A(FR ? 'View this page in English' : 'Voir cette page en français', 'language langue english french', FR ? 'EN' : 'FR', () => { location.href = alt.getAttribute('href'); });
+  if (alt) A(FR ? 'View this page in English' : 'Voir cette page en français', 'language langue english french', FR ? 'EN' : 'FR', () => { track('lang_switch'); location.href = alt.getAttribute('href'); });
   A(FR ? 'Changer de thème' : 'Switch light / dark theme', 'theme dark light mode sombre clair', '◐', () => setTheme(currentTheme() === 'light' ? 'dark' : 'light'));
-  A('GitHub', 'code repos', '↗', () => window.open('https://github.com/' + GH_USER, '_blank', 'noopener'));
+  A('GitHub', 'code repos', '↗', () => { track('github_click'); window.open('https://github.com/' + GH_USER, '_blank', 'noopener'); });
   A('LinkedIn', 'profile', '↗', () => window.open('https://linkedin.com/in/abdelkerim-dassi/', '_blank', 'noopener'));
 
   const L = FR ? { ph: 'Rechercher une page, un projet, une action…', label: 'Recherche sur le site', none: 'Aucun résultat. Essayez « RAG », « Jetson » ou « contact ».', nav: 'naviguer', open: 'ouvrir', esc: 'fermer' }
@@ -526,6 +562,7 @@ const askWidget = (function () {
     lastFocus = document.activeElement;
     document.body.classList.remove('nav-open');
     pal.hidden = false; input.value = ''; sel = 0; render(); input.focus();
+    track('palette_open');
   }
   function close(restore = true) {
     pal.hidden = true;

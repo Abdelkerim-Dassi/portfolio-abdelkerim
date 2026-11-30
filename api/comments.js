@@ -1,5 +1,6 @@
 import { kv } from '@vercel/kv';
 import { timingSafeEqual } from 'node:crypto';
+import { countEvent, pathFrom } from './_stats.js';
 
 const SLUG_RE = /^[a-z0-9-]{1,80}$/;
 const BANNED = [
@@ -107,6 +108,7 @@ export default async function handler(req, res) {
 
       await kv.lpush(`comments:${slug}`, JSON.stringify(comment));
       await kv.ltrim(`comments:${slug}`, 0, 999);
+      await countEvent('comment_post', { ip: ipFrom(req), path: pathFrom(req) });
 
       return res.status(201).json({ comment });
     }

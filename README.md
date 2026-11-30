@@ -7,7 +7,7 @@ Live at [abdelkerimdassi.com](https://abdelkerimdassi.com).
 
 - Hand-written HTML / CSS / JS — no framework, no bundler
 - A ~160-line Node build script (stdlib only, zero dependencies)
-- Two Vercel serverless functions (`api/ask.js`, `api/comments.js`)
+- Vercel serverless functions in `api/` (chatbot, comments, action counts)
 - Hosted on Vercel, auto-deploys on push to `master`
 
 ## Layout
@@ -81,3 +81,21 @@ list in `og.mjs`; keep numbers identical to the pages.
 
 Pages carry Person / ProfilePage / BlogPosting / Article / FAQPage JSON-LD by
 hand. `build.mjs` adds a BreadcrumbList to every page except the two homes.
+
+## Analytics
+
+Two layers, no cookies, production host only:
+
+- **Vercel Web Analytics** (visitors, pages, countries, referrers, devices).
+  `partials/scripts.html` loads `/_vercel/insights/script.js`. The Hobby plan
+  keeps 31 days; `vercel metrics vercel.analytics_pageview.count --since 30d`
+  reads it from the CLI.
+- **Action counts** in Vercel KV, kept forever, one hash per UTC day
+  (`stats:day:YYYY-MM-DD`). `assets/main.js` sends clicks (email, LinkedIn,
+  GitHub, Calendly, Qirat, chatbot, Ctrl+K, resume print, language switch) to
+  `api/track.js`. `api/ask.js` and `api/comments.js` count questions, answers
+  and comments server-side. The shared logic is in `api/_stats.js`; the
+  allowed event names are its `EVENTS` set.
+- **Reading them:** open `/stats` (noindex, not linked) and paste `ADMIN_TOKEN`.
+  The same page has a "don't count my own visits" switch for your browsers.
+  Pages with `<html data-no-track>` are never counted.

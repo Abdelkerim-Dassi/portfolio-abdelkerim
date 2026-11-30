@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-no-track>
+<head>
+<!--#include head-open-->
+<title>Site stats · Abdelkerim Dassi</title>
+<meta name="description" content="Private action counts for abdelkerimdassi.com. Locked behind the admin token.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://abdelkerimdassi.com/stats">
+<!--#include head-icons-->
+<!--#include head-close-->
+<style>
+  .st-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .st-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+  .st-field input, .st-field select {
+    font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--rule-2); border-radius: var(--radius); padding: 0 14px; min-width: 0;
+    height: 48px; box-sizing: border-box;
+  }
+  .st-form .btn { height: 48px; box-sizing: border-box; }
+  .st-field input { width: min(340px, 100%); }
+  .st-field input:focus-visible, .st-field select:focus-visible { outline: 2px solid var(--box-line); outline-offset: 2px; }
+  .st-check { display: flex; gap: 10px; align-items: center; margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .st-check input { width: 18px; height: 18px; accent-color: var(--box); }
+  .st-status { margin-top: 18px; min-height: 1.5em; font-size: 15px; color: var(--muted); }
+  .st-status.err { color: #F2836B; }
+  [data-theme="light"] .st-status.err { color: #B4351C; }
+  .st-block { margin-top: 56px; }
+  .st-block h2 { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; font-weight: 700; margin-bottom: 18px; }
+  .st-note { font-size: 15px; color: var(--muted); margin: -8px 0 18px; max-width: 46em; }
+  .st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .st-tile { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 18px 16px; }
+  .st-tile.hot { border-color: var(--box-line); }
+  .st-tile .n { font-size: 40px; font-weight: 720; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .st-tile .l { margin-top: 10px; font-size: 15px; color: var(--text-2); }
+  .st-tile .u { margin-top: 4px; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+  .st-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .st-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .st-table th, .st-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  .st-table th { font-weight: 600; color: var(--muted); font-size: 13px; background: var(--surface); }
+  .st-table td.num, .st-table th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+  .st-table tr:last-child td { border-bottom: 0; }
+  .st-empty { color: var(--faint); font-size: 15px; }
+</style>
+</head>
+<body class="no-ask">
+
+<!--#include nav-->
+
+<main id="main">
+
+<header class="page-head">
+  <div class="page-eyebrow">Private · not linked anywhere</div>
+  <h1 class="page-title">Site stats</h1>
+  <p class="page-lede">What visitors <em>did</em> on the site: contact clicks, chatbot use, the command palette, resume prints. Visitors, page views, countries and referrers are in <a href="https://vercel.com/abdelkerim-dassis-projects/portfolio-abdelkerim/analytics" target="_blank" rel="noopener">Vercel Analytics</a>.</p>
+</header>
+
+<section class="sec">
+  <div class="sec-inner tight">
+    <form class="st-form" id="st-form">
+      <label class="st-field">Admin token
+        <input type="password" id="st-token" autocomplete="off" spellcheck="false" required>
+      </label>
+      <label class="st-field">Period
+        <select id="st-range">
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90" selected>Last 90 days</option>
+          <option value="365">Last 365 days</option>
+        </select>
+      </label>
+      <button class="btn btn-accent" type="submit">Show stats</button>
+    </form>
+    <label class="st-check"><input type="checkbox" id="st-notrack"> Don't count my own visits in this browser</label>
+    <p class="st-status" id="st-status" role="status"></p>
+
+    <div id="st-out" hidden>
+      <div class="st-block">
+        <h2>Contact intent</h2>
+        <p class="st-note">Big number: clicks. Small line: how many different people (counted per day, so someone who comes back on two days counts twice).</p>
+        <div class="st-tiles" id="st-contact"></div>
+      </div>
+      <div class="st-block">
+        <h2>Engagement</h2>
+        <div class="st-tiles" id="st-engage"></div>
+      </div>
+      <div class="st-block">
+        <h2>Where it happened</h2>
+        <div class="st-table-wrap"><table class="st-table" id="st-pages"></table></div>
+      </div>
+      <div class="st-block">
+        <h2>By day</h2>
+        <div class="st-table-wrap"><table class="st-table" id="st-daily"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!--#include footer-->
+
+<!--#include scripts-->
+<script src="/assets/stats.js" defer></script>
+</body>
+</html>

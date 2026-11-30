@@ -1,5 +1,6 @@
 import { kv } from '@vercel/kv';
 import OpenAI from 'openai';
+import { countEvent, pathFrom } from './_stats.js';
 
 // Provider: Groq (free tier, OpenAI-compatible) when GROQ_API_KEY is set, else OpenAI.
 // Groq retired llama-3.3-70b in Aug 2026; gpt-oss-120b is its recommended replacement.
@@ -163,6 +164,7 @@ export default async function handler(req, res) {
     if (question.length < 2) {
       return res.status(400).json({ error: 'ask me something first' });
     }
+    await countEvent('ask_question', { ip: ipFrom(req), path: pathFrom(req) });
 
     // last few turns from the client, sanitized
     const history = Array.isArray(body.history)
@@ -229,6 +231,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ answer: "I came up empty on that. Ask me about Abdelkerim's experience, projects, or articles." });
     }
 
+    await countEvent('ask_answered', { ip: ipFrom(req), path: pathFrom(req) });
     return res.status(200).json({ answer });
   } catch (err) {
     // the question never got answered — give the visitor their allowance back
