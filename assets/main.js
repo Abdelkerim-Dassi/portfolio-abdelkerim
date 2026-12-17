@@ -329,7 +329,7 @@ const ghTotal = d => d && d.total ? (d.total.lastYear ?? Object.values(d.total)[
 const askWidget = (function () {
   if (document.body.classList.contains('no-ask')) return null;
   const T = FR ? {
-    suggestions: ["Qu'a-t-il mis en production ?", 'Est-il ouvert à la mobilité internationale ?', 'Maîtrise-t-il le TAL arabe ?'],
+    suggestions: ["Qu'a-t-il mis en production ?", 'Quel est son poste actuel ?', 'Maîtrise-t-il le TAL arabe ?'],
     fab: 'Demander à mon IA', eyebrow: 'Répond à partir de ce site', title: 'Demandez à mon IA', close: 'Fermer',
     placeholder: 'Une question sur mon travail, ma stack…', question: 'Votre question', send: 'Envoyer',
     note: 'Réponses générées à partir de ce site ; vérifiez tout point important.',
@@ -337,7 +337,7 @@ const askWidget = (function () {
     error: `Une erreur est survenue. Écrivez plutôt à ${EMAIL}.`,
     offline: `Impossible de joindre l'assistant. Vérifiez votre connexion ou écrivez à ${EMAIL}.`,
   } : {
-    suggestions: ['What has he shipped in production?', 'Is he open to relocation?', 'Does he know Arabic NLP?'],
+    suggestions: ['What has he shipped in production?', 'What is his current role?', 'Does he know Arabic NLP?'],
     fab: 'Ask my AI', eyebrow: 'Answers from this site', title: 'Ask my AI', close: 'Close',
     placeholder: 'Ask about my work, stack, writing…', question: 'Your question', send: 'Send',
     note: 'AI answers grounded in this site; double-check anything important.',

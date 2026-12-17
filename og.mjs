@@ -41,7 +41,7 @@ const cards = {
     <div class="brand"><i></i>Abdelkerim Dassi</div>
     <div style="position:absolute;left:64px;top:150px;width:640px">
       <h1>Builds AI that actually goes live.</h1>
-      <p class="sub">AI Team Lead. RAG, LLM agents, agent evaluation and edge vision. Open to roles in the Gulf, EU, UK and US.</p>
+      <p class="sub">AI Team Lead. RAG, LLM agents, agent evaluation and edge vision.</p>
     </div>
     <div class="site">abdelkerimdassi.com</div>
     <div style="position:absolute;right:64px;top:40px;width:413px;height:550px;overflow:hidden;border-radius:6px">
