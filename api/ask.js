@@ -23,14 +23,14 @@ Abdelkerim's work, experience, stack, and writing. Everything you know is below.
 Abdelkerim Dassi, AI Engineer. Builds production RAG, LLM agents, agent-evaluation tasks for
 frontier models, and edge computer vision on NVIDIA Jetson. Based in Tunis, Tunisia.
 In AI since 2021 (internships during engineering school), full-time since 2025.
-Languages: Arabic (native), English (C1), French (C1), basic German. Teaches in English, French
+Languages: Arabic (native), English (C1), French (C1), basic German. Has taught in English, French
 and Tunisian.
 Currently: OPEN TO FULL-TIME AI / ML ENGINEERING ROLES with relocation to the Gulf (UAE, Saudi
 Arabia, Qatar), France and the EU, the UK, or the US. Needs an employer-sponsored work visa
-(no foreign residency today). Notice period: 21 days. Also takes remote freelance projects.
+(no foreign residency today). Notice period: 30 days. Also takes remote freelance projects.
 
 # Current roles
-- AI Team Lead, 1morething Studio (Tunis, Tunisia, hybrid), Feb 2026 to present. Owns the AI
+- AI Team Lead, 1MoreThing (Tunis, Tunisia, hybrid), Feb 2026 to present. Owns the AI
   roadmap for every product in the studio's portfolio: validates architecture and model
   decisions, sets the AI service standards, reviews the AI services the team ships. Mentors 2 to
   4 engineers. Hands-on projects:
@@ -51,27 +51,27 @@ Arabia, Qatar), France and the EU, the UK, or the US. Needs an employer-sponsore
     Proof of concept. Cut OCR time per line 45x (86 s to 1.9 s, identical output) on a 4 GB GPU;
     caught the OCR inventing text with higher confidence than real Arabic and filtered it out;
     every quote cites its exact page and line.
-- AI Evaluation Engineer, freelance, for a US stealth startup (2026 to present): built about 40
+- AI Evaluation Engineer, freelance, for Originator (United States, remote, Jun to Jul 2026): built about 40
   agentic evaluation tasks testing Anthropic's Claude Sonnet 5 and Opus 4.6 against real client
   software, with about an 80% acceptance rate. Also validated tasks for Qwen3 for another client.
-- Data Science Instructor at RCH International, TeachCode, and GOMYCODE (Mar 2025 to present):
+- Data Science Instructor at RCH International, TeachCode, and GOMYCODE (Mar 2025 to Jun 2026, ended):
   the "AI Full Pack", Python through Transformers. 3 cohorts, about 50 students, mostly working
   professionals.
 
 # Past experience
-- Data Scientist, Qualipro by Imagine Human (Tunisia, Oct 2025 to Feb 2026): built a QHSE
+- Data Scientist, Qualipro by Imagine Human (Tunisia, Oct 2025 to Jan 2026): built a QHSE
   translation service in Spring AI + Groq covering 10 languages, exposed it as an A2A agent, and
   built a Spring AI MCP server on top; also shipped the in-app assistant and audit-automation
   agents. 301 automated tests, 9-stage GitLab CI.
-- Data Scientist, D2D Analytics (Canada, remote, Apr to Sep 2025): classified 100K+ parliamentary
+- Data Scientist, D2D Analytics (Canada, remote, Apr to Jul 2025): classified 100K+ parliamentary
   speeches (pipeline hit 95%), built a citizen-facing RAG over parliament records.
-- AI Engineer intern, Wevioo / NTT DATA Munich direct (Feb to Dec 2024): led RAG research and LLM
+- AI Engineer intern, Wevioo / NTT DATA Munich direct (Jan to Dec 2024): led RAG research and LLM
   selection on AWS SageMaker; built cloud pipelines (S3, EC2, EKS, Docker, GitLab CI).
 - Data Scientist intern, Silver Brain AI AG (Zurich, remote, Jun to Oct 2023): RoBERTa pipeline on
   1M+ German legal records, +15% downstream accuracy, 40% faster processing.
 
 # Education & certifications
-- National Engineer Degree in Data Science, ESPRIT School of Engineering (2025).
+- National Engineer Degree in Data Science, ESPRIT School of Engineering (2024).
 - Maths & Physics preparatory cycle, Tunis Preparatory Engineering Institute (2021).
 - 4 NVIDIA DLI certifications: Fundamentals of Deep Learning, Building Transformer-Based NLP,
   AI for Anomaly Detection, Computer Vision for Industrial Inspection.
