@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://abdelkerimdassi.com/fr/etudes-de-cas/videosurveillance-edge">
 <meta property="og:title" content="Étude de cas : Absar, vision edge à Riyad">
-<meta property="og:description" content="11 contrôles SOP sur NVIDIA Jetson, en service dans une chaîne de cafés à Riyad. Aucun flux vidéo en direct ne quitte le magasin.">
+<meta property="og:description" content="11 contrôles SOP sur NVIDIA Jetson, en service dans une chaîne de cafés à Riyad. La vidéo est analysée sur l'appareil, sans flux en direct vers le cloud.">
 <meta property="og:image" content="https://abdelkerimdassi.com/assets/og/og-absar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
   "description": "11 contrôles SOP sur NVIDIA Jetson, en service dans une chaîne de cafés à Riyad : inférence 17× plus rapide, précision 0,875 → 0,992. Ce que j'ai construit.",
   "image": "https://abdelkerimdassi.com/assets/og/og-absar.png",
   "datePublished": "2026-09-05",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-26",
   "inLanguage": "fr",
   "mainEntityOfPage": "https://abdelkerimdassi.com/fr/etudes-de-cas/videosurveillance-edge",
   "author": {
@@ -80,7 +80,7 @@
 
   <header class="r">
     <div class="cs-eyebrow">Étude de cas · Vision par ordinateur en edge</div>
-    <h1 class="cs-title">Des caméras qui vérifient les procédures,<br><em>une vidéo qui reste en magasin.</em></h1>
+    <h1 class="cs-title">Des caméras qui vérifient les procédures,<br><em>sur un boîtier dans le magasin.</em></h1>
     <p class="cs-lede">
       Absar transforme la vidéosurveillance déjà en place d'une chaîne de cafés en contrôles en direct de
       ses procédures opérationnelles (SOP). Un petit boîtier NVIDIA Jetson installé dans le magasin
@@ -102,15 +102,15 @@
     <p class="cs-p">
       La loi saoudienne sur les données personnelles (PDPL) traite la vidéo de personnes identifiables
       comme une donnée personnelle, et <b>flouter les visages ne vaut pas anonymisation</b> : un flou est
-      une transformation, pas une garantie. Il n'y a donc aucun flux vidéo en direct qui sorte du
-      magasin. Ni vers un GPU dans le cloud, ni vers un point d'accès régional.
+      une transformation, pas une garantie. Aucune vidéo n'est donc diffusée en direct vers
+      le cloud : ni vers un GPU distant, ni vers un point d'accès régional.
     </p>
     <p class="cs-p">
       Ce seul fait inverse la construction habituelle. Au lieu d'amener la vidéo vers le calcul, on
-      amène le calcul dans le magasin. Ce qui sort, c'est la conclusion : un enregistrement d'événement,
+      amène le calcul dans le magasin. Ce qui est envoyé, c'est la conclusion : un enregistrement d'événement,
       plus une image par alerte pour que le responsable voie ce qui s'est passé.
     </p>
-    <blockquote class="cs-quote">« Flouter un visage n'est pas de l'anonymisation. Une fois ce point acquis, le flux vidéo ne peut plus quitter le bâtiment, et toutes les autres décisions en découlent. »</blockquote>
+    <blockquote class="cs-quote">« Flouter un visage n'est pas de l'anonymisation. Une fois ce point acquis, l'analyse doit se faire dans le magasin, et toutes les autres décisions en découlent. »</blockquote>
   </section>
 
   <section class="cs-sec r">

@@ -29,7 +29,8 @@ export const EVENTS = new Set([
   'ask_question',    // server-side: a question reached /api/ask
   'ask_answered',    // server-side: /api/ask returned an answer
   'palette_open',    // Ctrl/⌘ K or "/"
-  'cv_print',        // "Print / save as PDF" on the resume
+  'cv_pdf',          // opened or downloaded the CV PDF
+  'cv_print',        // the old print button on the resume, kept so past counts still show
   'lang_switch',     // EN <-> FR
   'share_copy',      // copied an article link
   'article_listen',  // started text-to-speech on an article

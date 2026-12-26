@@ -7,7 +7,7 @@ Arabic (native), English (C1), French (C1), basic German. In AI since 2021 (inte
 ## Hire and contact
 
 - [Contact](https://abdelkerimdassi.com/contact): availability, relocation, visa and notice period, book a call
-- [Resume](https://abdelkerimdassi.com/resume): full experience, printable
+- [Resume](https://abdelkerimdassi.com/resume): full experience, with the CV as a PDF
 - Email: abdelkerimdassi@gmail.com
 - [LinkedIn](https://linkedin.com/in/abdelkerim-dassi/) · [GitHub](https://github.com/Abdelkerim-Dassi)
 
@@ -15,7 +15,7 @@ Arabic (native), English (C1), French (C1), basic German. In AI since 2021 (inte
 
 - [Absar case study](https://abdelkerimdassi.com/case-studies/edge-cctv): 11 on-device SOP checks on NVIDIA Jetson, live in a coffee chain in Riyadh since Sep 2026. 17x faster inference from a GPU benchmark he ran; cup-detector precision 0.875 to 0.992; milk-detector precision 12% to 83%; hairnet false flags 3.7% to 0.2%.
 - [SheGrows case study](https://abdelkerimdassi.com/case-studies/arabic-rag): WhatsApp RAG assistant for women farmers in Egypt, built for FAO. He built the Egyptian-dialect retrieval layer and expert feedback loop; 15K+ questions answered in production.
-- [Experience and projects](https://abdelkerimdassi.com/work): AI Team Lead at 1MoreThing (owns the AI roadmap for every product); LegalTech, an on-premise Arabic OCR proof of concept for a ministry (45x faster OCR); ~40 calibrated RL agent-evaluation tasks for Anthropic's Claude Sonnet and Opus at Originator, summer 2026 (~80% accepted); Qirat, a solo-built crypto decision desk; earlier roles at Qualipro, D2D Analytics, NTT DATA Munich and Silver Brain AI Zurich.
+- [Experience and projects](https://abdelkerimdassi.com/work): AI Team Lead at 1MoreThing (owns the AI roadmap for every product); LegalTech, an on-premise Arabic OCR proof of concept for a ministry (45x faster OCR); ~40 calibrated RL agent-evaluation tasks for Anthropic's Claude Sonnet and Opus at Originator, summer 2026 (~80% accepted); Qirat, a solo-built crypto learning app in Arabic, English and French; TripCorrect, an open-source checker for AI-written trip plans with an MCP server; earlier roles at Qualipro, D2D Analytics, NTT DATA Munich and Silver Brain AI Zurich.
 
 ## Writing
 

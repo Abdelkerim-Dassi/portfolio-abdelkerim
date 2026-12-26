@@ -11,12 +11,12 @@
     email_click: 'Email link clicks', email_copy: 'Email copied (Ctrl+K)', call_book: 'Call booking clicks',
     linkedin_click: 'LinkedIn clicks', github_click: 'GitHub clicks', x_click: 'X / Twitter clicks',
     qirat_click: 'Qirat app clicks', ask_open: 'Chatbot opened', ask_question: 'Chatbot questions',
-    ask_answered: 'Chatbot answers', palette_open: 'Ctrl+K palette opened', cv_print: 'Resume printed / saved',
+    ask_answered: 'Chatbot answers', palette_open: 'Ctrl+K palette opened', cv_pdf: 'CV PDF opened', cv_print: 'Resume printed (old button)',
     lang_switch: 'Switched EN / FR', share_copy: 'Article link copied', article_listen: 'Article listened to',
     comment_post: 'Blog comments posted',
   };
   const CONTACT = ['email_click', 'email_copy', 'call_book', 'linkedin_click', 'github_click', 'x_click'];
-  const ENGAGE = ['ask_open', 'ask_question', 'ask_answered', 'palette_open', 'cv_print', 'qirat_click',
+  const ENGAGE = ['ask_open', 'ask_question', 'ask_answered', 'palette_open', 'cv_pdf', 'cv_print', 'qirat_click',
     'lang_switch', 'share_copy', 'article_listen', 'comment_post'];
   const nf = new Intl.NumberFormat('en');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://abdelkerimdassi.com/case-studies/edge-cctv">
 <meta property="og:title" content="Case Study: Absar, Edge Vision in Riyadh">
-<meta property="og:description" content="11 on-device SOP checks on NVIDIA Jetson, live in a Riyadh coffee chain. No live video leaves the store.">
+<meta property="og:description" content="11 on-device SOP checks on NVIDIA Jetson, live in a Riyadh coffee chain. Video is analysed on the device, with no live stream to the cloud.">
 <meta property="og:image" content="https://abdelkerimdassi.com/assets/og/og-absar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
   "description": "11 on-device SOP checks on NVIDIA Jetson, live in a Riyadh coffee chain: 17× faster inference, cup precision 0.875 → 0.992. How it was built and measured.",
   "image": "https://abdelkerimdassi.com/assets/og/og-absar.png",
   "datePublished": "2026-09-05",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-26",
   "inLanguage": "en",
   "mainEntityOfPage": "https://abdelkerimdassi.com/case-studies/edge-cctv",
   "author": {
@@ -80,7 +80,7 @@
 
   <header class="r">
     <div class="cs-eyebrow">Case study · Edge computer vision</div>
-    <h1 class="cs-title">Cameras that check the SOPs,<br><em>video that stays in the store.</em></h1>
+    <h1 class="cs-title">Cameras that check the SOPs,<br><em>on a box inside the store.</em></h1>
     <p class="cs-lede">
       Absar turns a coffee chain's existing CCTV into live checks on its standard operating
       procedures. A small NVIDIA Jetson box inside the store watches the cameras and flags lapses
@@ -100,15 +100,15 @@
     <h2 class="cs-h"><span class="n">01</span>The constraint that shaped everything</h2>
     <p class="cs-p">
       Saudi PDPL treats video of identifiable people as personal data, and <b>blurring faces does
-      not count as true anonymization</b>: a blur is a transformation, not a guarantee. So there is
-      no live video feed out of the store. Not to a cloud GPU, not to a regional endpoint.
+      not count as true anonymization</b>: a blur is a transformation, not a guarantee. So no live
+      video is streamed to the cloud: not to a cloud GPU, not to a regional endpoint.
     </p>
     <p class="cs-p">
       That single fact inverts the usual build. Instead of moving the video to the compute, the
-      compute moves into the store. What leaves is the conclusion: an event record, plus one image
+      compute moves into the store. What gets uploaded is the conclusion: an event record, plus one image
       per alert so the manager can see what happened.
     </p>
-    <blockquote class="cs-quote">"Blurring a face is not anonymization. Once that is true, the video stream cannot leave the building, and every other decision follows from there."</blockquote>
+    <blockquote class="cs-quote">"Blurring a face is not anonymization. Once that is true, the analysis has to run in the store, and every other decision follows from there."</blockquote>
   </section>
 
   <section class="cs-sec r">

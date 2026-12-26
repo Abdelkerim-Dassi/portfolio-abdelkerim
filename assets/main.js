@@ -27,7 +27,7 @@ function track(event) {
     'linkedin.com': 'linkedin_click', 'github.com': 'github_click', 'calendly.com': 'call_book',
     'qirat.tn': 'qirat_click', 'twitter.com': 'x_click', 'x.com': 'x_click',
   };
-  const BY_SELECTOR = [['#print-cv', 'cv_print'], ['.share-copy', 'share_copy'], ['.n-lang', 'lang_switch']];
+  const BY_SELECTOR = [['a[href*="/assets/cv/"]', 'cv_pdf'], ['.share-copy', 'share_copy'], ['.n-lang', 'lang_switch']];
   document.addEventListener('click', e => {
     const el = e.target.closest && e.target.closest('a[href], button');
     if (!el) return;
@@ -457,7 +457,7 @@ const askWidget = (function () {
     [G.work, 'SheGrows : RAG arabe pour la FAO', '/fr/etudes-de-cas/rag-arabe', 'whatsapp égypte dialecte étude de cas'],
     [G.work, 'Évaluation d’agents chez Originator', '/fr/projets#agent-eval', 'anthropic claude rl rlvr'],
     [G.work, 'LegalTech : archives juridiques arabes', '/fr/projets#legaltech', 'ocr ministère'],
-    [G.work, 'Qirat : construit seul', '/fr/projets#solo', 'crypto signal desk'],
+    [G.work, 'Qirat : apprendre la crypto', '/fr/projets#solo', 'signal desk projet solo'],
     [G.work, 'Expérience', '/fr/projets#experience', 'postes carrière'],
     [G.writing, 'Le RAG en production', '/fr/blog/rag-en-production', 'chunking reranking'],
     [G.writing, "L'arabe a cassé mon RAG", '/fr/blog/rag-arabe', 'dialecte'],
@@ -475,7 +475,7 @@ const askWidget = (function () {
     [G.work, 'SheGrows: Arabic RAG for FAO', '/case-studies/arabic-rag', 'whatsapp egypt dialect case study'],
     [G.work, 'Agent evaluation at Originator', '/work#agent-eval', 'anthropic claude rl rlvr'],
     [G.work, 'LegalTech: Arabic legal archives', '/work#legaltech', 'ocr ministry'],
-    [G.work, 'Qirat: built alone', '/work#solo', 'crypto signal desk'],
+    [G.work, 'Qirat: crypto learning app', '/work#solo', 'signal desk solo project'],
     [G.work, 'Experience', '/work#experience', 'roles career jobs'],
     [G.writing, 'RAG in production', '/blog/rag-in-production', 'chunking reranking'],
     [G.writing, 'Arabic broke my RAG', '/blog/arabic-rag', 'dialect'],
@@ -585,8 +585,3 @@ const askWidget = (function () {
   document.querySelectorAll('[data-palette-open]').forEach(b => b.addEventListener('click', open));
 })();
 
-/* · PRINT RESUME · */
-(function () {
-  const btn = document.getElementById('print-cv');
-  if (btn) btn.addEventListener('click', () => window.print());
-})();

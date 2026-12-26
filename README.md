@@ -92,7 +92,7 @@ Two layers, no cookies, production host only:
   reads it from the CLI.
 - **Action counts** in Vercel KV, kept forever, one hash per UTC day
   (`stats:day:YYYY-MM-DD`). `assets/main.js` sends clicks (email, LinkedIn,
-  GitHub, Calendly, Qirat, chatbot, Ctrl+K, resume print, language switch) to
+  GitHub, Calendly, Qirat, chatbot, Ctrl+K, CV PDF, language switch) to
   `api/track.js`. `api/ask.js` and `api/comments.js` count questions, answers
   and comments server-side. The shared logic is in `api/_stats.js`; the
   allowed event names are its `EVENTS` set.

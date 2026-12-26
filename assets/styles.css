@@ -690,7 +690,7 @@ footer {
   body.nav-open { overflow: hidden; }
   body.nav-open::after { content: ""; position: fixed; inset: 0; z-index: 90; background: rgba(6,10,18,.55); }
   .hero { grid-template-columns: 1fr; }
-  .hero-frame { justify-self: start; max-width: 380px; order: -1; }
+  .hero-frame { justify-self: start; max-width: 380px; }
   #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proj-row, .proj-row > div:not(.p-metric) { grid-template-columns: 1fr; }
   .p-metric { text-align: left; }
@@ -757,4 +757,33 @@ footer {
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #666; }
   .article { max-width: none; padding: 0; }
   .det { display: none; }
+}
+
+/* home: role line above the headline */
+.hero-kicker { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 22px; font-size: 17px; color: var(--muted); }
+.hero-kicker b { color: var(--text); font-size: 21px; font-weight: 700; }
+
+/* home: evidence by specialty. /#rag, /#evals, /#vision and /#clients each draw the detection box on their column */
+.spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+.spec article { position: relative; padding: 30px 24px 26px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; outline: 0; scroll-margin-top: 110px; }
+.spec article:last-child { border-right: 0; }
+.spec h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.15; font-weight: 700; }
+.spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.spec li { font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.spec li b { color: var(--text); }
+.spec a { margin-top: auto; padding-top: 8px; color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+.spec-tag { position: absolute; top: -13px; left: -1px; display: none; background: var(--box); color: var(--box-ink); font: 600 12.5px/1 var(--mono); padding: 6px 8px; }
+.spec article:target, .spec article:hover { box-shadow: inset 0 0 0 2px var(--box-line); }
+.spec article:target .spec-tag, .spec article:hover .spec-tag { display: block; }
+/* one row: leave room so a deep link shows the section title too */
+@media (min-width: 1101px) { .spec article { scroll-margin-top: 230px; } }
+@media (max-width: 1100px) {
+  .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec article:nth-child(2) { border-right: 0; }
+  .spec article:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 600px) {
+  .spec { grid-template-columns: 1fr; }
+  .spec article { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .spec article:last-child { border-bottom: 0; }
 }

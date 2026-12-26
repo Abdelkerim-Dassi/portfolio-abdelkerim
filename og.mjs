@@ -50,7 +50,7 @@ const cards = {
       <div class="box" style="left:34%;top:12.5%;width:39.5%;height:37.5%"><span>face 0.98</span></div>
       <div class="box" style="left:35.5%;top:23%;width:35%;height:9.6%;border-color:#4FD1A5"><span style="background:#4FD1A5;left:auto;right:-3px">glasses 0.96</span></div>
     </div>`,
-  'og-absar.png': caseCard('Case study · edge computer vision', 'Absar: cameras that check the SOPs, video that stays in the store', 'edge_vision 0.99',
+  'og-absar.png': caseCard('Case study · edge computer vision', 'Absar: cameras that check the SOPs, on a box inside the store', 'edge_vision 0.99',
     [['11', 'checks live in Riyadh'], ['17<sup>×</sup>', 'faster inference'], ['0.992', 'cup precision']]),
   'og-shegrows.png': caseCard('Case study · Arabic RAG', 'SheGrows: an Arabic RAG assistant on WhatsApp, for FAO Egypt', 'arabic_rag 0.98',
     [['15K<sup>+</sup>', 'farmer questions'], ['WhatsApp', 'voice and text'], ['Dialect', 'aware retrieval']]),

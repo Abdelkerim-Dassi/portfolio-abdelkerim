@@ -132,9 +132,9 @@ function assetHash(urlPath) {
   return hashes.get(urlPath);
 }
 
-/** Only cache-bust code/style. Images are content-addressed by name already. */
+/** Cache-bust code, style and the CV PDFs. Images are content-addressed by name already. */
 const stampAssets = html =>
-  html.replace(/(["'])(\/assets\/[\w./-]+\.(?:css|js))(?:\?v=[\w.]+)?\1/g, (m, q, p) => {
+  html.replace(/(["'])(\/assets\/[\w./-]+\.(?:css|js|pdf))(?:\?v=[\w.]+)?\1/g, (m, q, p) => {
     const h = assetHash(p);
     return h ? `${q}${p}?v=${h}${q}` : m;
   });
